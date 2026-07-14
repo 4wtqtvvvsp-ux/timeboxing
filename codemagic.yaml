@@ -1,0 +1,24 @@
+workflows:
+  ios-workflow:
+    name: iOS Build
+
+    environment:
+      xcode: latest
+
+      ios_signing:
+        distribution_type: app_store
+        bundle_identifier: com.okamoto.timeboxing2024ios
+
+    scripts:
+      - name: Set up code signing
+        script: |
+          xcode-project use-profiles
+
+      - name: Build ipa
+        script: |
+          xcode-project build-ipa \
+            --project "行けるか.xcodeproj" \
+            --scheme "行けるか"
+
+    artifacts:
+      - build/ios/ipa/*.ipa
